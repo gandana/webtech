@@ -1,0 +1,48 @@
+/* thema.css - labo 7, fietsatelier: look B
+   Leave this file empty for screenshot A.
+   For screenshot B: only @font-face rules and one :root block with the tokens of look B. */
+@font-face {
+    font-family: "Fraunces";
+    src: url("../fonts/fraunces-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Atkinson Hyperlegible";
+    src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Atkinson Hyperlegible";
+    src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+}
+   :root {
+--kleur-oppervlak: hsl(195 40% 95%);
+--kleur-inkt: hsl(200 50% 12%);
+--kleur-gedempt: hsl(200 15% 38%);
+--kleur-accent: hsl(350 75% 40%);
+--kleur-lijn: hsl(195 20% 78%);
+--letter-kop: "Fraunces", Georgia, serif;
+--letter-tekst: "Atkinson Hyperlegible", Verdana, sans-serif;
+--hoeken: 1rem;
+
+--tekst-s: 0.8rem;
+--tekst-m: 1rem;
+--tekst-l: 1.25rem;
+--tekst-xl: 1.563rem;
+--tekst-xxl: 1.953rem;
+
+--ruimte-xs: 0.25rem;
+--ruimte-s: 0.5rem;
+--ruimte-m: 1rem;
+--ruimte-l: 2rem;
+--ruimte-xl: 4rem;
+
+--kolom-min: 14rem;
+}
+
