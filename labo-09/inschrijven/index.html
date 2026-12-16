@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Labo 9 - Maaklab Linkeroever: inschrijven</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/stijl.css">
+</head>
+<body>
+  <!-- This time the stylesheet is locked: do not change css/stijl.css. You write the form, in this file,
+       in the place marked below. The assignment lists every field; the screenshot shows the result.
+       The stylesheet expects: each label with its control in a div with the class "veld"; each radio button
+       or checkbox with its label in a div with the class "keuze" (the input first, then the label);
+       a hint under a field in a p with the class "hint". -->
+  <header class="kop">
+    <p class="naam">Maaklab Linkeroever</p>
+  </header>
+  <main>
+    <h1>Schrijf je in voor een workshop</h1>
+    <p class="lead">Vul het formulier in. Je krijgt binnen de twee werkdagen een bevestiging.</p>
+    <form action="bedankt.html" method="get">
+      <fieldset>
+        <legend>Wie ben je?</legend>
+        <div class="veld">
+          <label for="naam">Naam</label>
+          <input id="naam" type="text" name="naam" required minlength="2" autocomplete="name">
+        </div>
+        <div class="veld">
+          <label for="email">E-mailadres</label>
+          <input id="email" type="email" name="email" required autocomplete="email">
+        </div>
+        <div class="veld">
+          <label for="telefoon">Telefoon</label>
+          <input id="telefoon" type="tel" name="telefoon" autocomplete="tel">
+          <p class="hint">Niet verplicht. Alleen als we je dringend moeten bereiken.</p>
+          <div class="veld">
+            <label for="postcode">Postcode</label>
+            <input id="postcode" type="text" name="postcode" inputmode="numeric"
+                  pattern="[1-9][0-9]{3}" title="Vier cijfers, bijvoorbeeld 2050" autocomplete="postal-code">
+          </div>
+        </div
+        </fieldset>
+
+        <fieldset>
+          <legend>Welke workshop?</legend>
+          <div class="veld">
+            <label for="workshop">Workshop</label>
+            <select id="workshop" name="workshop" required>
+              <option value="">Kies een workshop</option>
+              <option value="lasersnijden">Lasersnijden voor beginners</option>
+               <option value="3d-printen">3D-printen: je eerste model</option>
+               <option value="solderen">Solderen zonder angst</option>
+                <option value="textiel">Textiel: de digitale naaimachine</option>
+              </select>
+          </div>
+          <div class="veld">
+            <label for="aantal">Aantal deelnemers</label>
+            <input id="aantal" type="number" name="aantal" min="1" max="4" value="1" required>
+            <p class="hint">Hoogstens vier per inschrijving.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Heb je ervaring?</legend>
+          <div class="keuze"> 
+         <input id="ervaring-geen" name="ervaring" type="radio" value="geen" checked>
+         <label for="ervaring-geen">Nog geen</label>   
+          </div>
+          <div class="keuze">
+          <input id="ervaring-beetje" name="ervaring" type="radio" value="beetje">
+          <label for="ervaring-beetje">Een beetje</label>
+          </div>
+          <div class="keuze">
+            <input id="ervaring-veel" name="ervaring" type="radio" value="veel">
+            <label for="ervaring-veel">Veel</label>
+          </div>
+        </fieldset>
+        <div class="veld">
+          <label for="opmerking">Opmerking of vraag</label>
+          <textarea id="opmerking" name="opmerking" rows="4"></textarea>
+        </div>
+        <div class="keuze">
+          <input id="akkoord" name="akkoord" type="checkbox" value="ja" required>
+          <label for="akkoord">Ik ga akkoord met het huisreglement</label>
+        </div>
+      <button type="submit">Schrijf je in</button>
+    </form>    
+    <!-- your form goes here -->
+  </main>
+  <footer>
+    <p>Maaklab Linkeroever · Blancefloerlaan, Antwerpen · open op woensdag en zaterdag</p>
+  </footer>
+</body>
+</html>

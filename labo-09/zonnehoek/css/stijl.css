@@ -1,0 +1,269 @@
+/* stijl.css - labo 9, zonnehoek (reset.css and fonts.css are linked before this file) */
+
+/* === tokens === */
+:root {
+--kleur-pagina: hsl(42 35% 96%);
+  --kleur-oppervlak: hsl(0 0% 100%);
+  --kleur-balk: hsl(145 32% 22%);
+  --kleur-balk-inkt: hsl(42 40% 96%);
+  --kleur-accent: hsl(28 82% 52%);
+  --kleur-accent-donker: hsl(28 82% 40%);
+  --kleur-inkt: hsl(145 25% 15%);
+  --kleur-gedempt: hsl(145 12% 40%);
+  --kleur-lijn: hsl(42 20% 84%);
+  --kleur-open: hsl(42 45% 92%);
+
+  --letter-tekst: "Atkinson Hyperlegible", Verdana, sans-serif;
+  --tekst-s: 0.875rem;
+  --tekst-m: 1rem;
+  --tekst-l: 1.25rem;
+  --tekst-xl: 2rem;
+
+  --ruimte-xs: 0.25rem;
+  --ruimte-s: 0.5rem;
+  --ruimte-m: 1rem;
+  --ruimte-l: 1.5rem;
+  --ruimte-xl: 2.5rem;
+
+  --hoek: 0.5rem;
+  --lijn-border: 1px;
+  --ring-dikte: 0.2rem;
+  --ring-afstand: 0.2rem;
+  --inhoud-breedte: 46rem;
+  --balk-hoogte: 4rem;
+
+  --duur: 200ms;
+  --curve: ease-out;
+  --schaduw: 0 0.75rem 2rem rgb(0 0 0 / 0.14);
+}
+
+/* === base === */
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--letter-tekst);
+  font-size: var(--tekst-m);
+  line-height: 1.6;
+  color: var(--kleur-inkt);
+  background-color: var(--kleur-pagina);
+}
+
+:focus-visible {
+    color: var(--kleur-accent);
+  outline: var(--ring-dikte) solid var(--kleur-accent);
+  outline-offset: var(--ring-afstand);
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--inhoud-breedte);
+  margin: 0 auto;
+  padding: var(--ruimte-xl) var(--ruimte-l);
+}
+
+h1 {
+  margin: 0 0 var(--ruimte-s);
+  font-size: var(--tekst-xl);
+  line-height: 1.2;
+}
+
+.lead {
+  margin: 0 0 var(--ruimte-xl);
+  color: var(--kleur-gedempt);
+}
+/* === the bar and the menu button === */
+.balk {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ruimte-m);
+  min-height: var(--balk-hoogte);
+  padding: var(--ruimte-s) var(--ruimte-l);
+  background-color: var(--kleur-balk);
+  color: var(--kleur-balk-inkt);
+}
+
+.naam {
+  margin: 0;
+  font-size: var(--tekst-l);
+  font-weight: bold;
+}
+
+.menu-knop {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ruimte-s);
+  padding: var(--ruimte-s) var(--ruimte-m);
+  border-width: var(--lijn-border);
+  border-style: solid;
+  border-color: rgb(255 255 255 / 0.3);
+  border-radius: var(--hoek);
+  background-color: transparent;
+  color: var(--kleur-balk-inkt);
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color var(--duur) var(--curve);
+}
+/* === the menu: a popover under the bar on narrow screens (8.8, 8.9) === */
+nav[popover] {
+  inset: 4.5rem var(--ruimte-m) auto;        /* below the bar, not centred in the viewport */
+  margin: 0;
+  width: auto;
+  padding: var(--ruimte-m);
+  background-color: var(--kleur-oppervlak);
+  color: var(--kleur-inkt);
+  border: var(--lijn-border) solid var(--kleur-lijn);
+  border-radius: var(--hoek);
+  box-shadow: var(--schaduw);
+}
+
+nav[popover]:popover-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@starting-style {
+  nav[popover]:popover-open {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+nav[popover] ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ruimte-s);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav[popover] a {
+  display: block;
+  padding: var(--ruimte-xs) 0;
+  color: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  transition: color var(--duur) var(--curve);
+}
+/* === the questions: details and summary (8.8), an arrow that turns (8.6) === */
+details {
+  margin-bottom: var(--ruimte-m);
+  border-width: var(--lijn-border);
+  border-style: solid;
+  border-color: var(--kleur-lijn);
+  border-radius: var(--hoek);
+  background-color: var(--kleur-oppervlak);
+  transition: background-color var(--duur) var(--curve), border-color var(--duur) var(--curve);
+}
+
+details[open] {
+  background-color: var(--kleur-open);
+  border-color: var(--kleur-accent);
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ruimte-s);
+  padding: var(--ruimte-m) var(--ruimte-l);
+  font-weight: bold;
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  flex: 0 0 auto;
+  border-right-width: 2px;
+  border-right-style: solid;
+  border-right-color: var(--kleur-accent-donker);
+  border-bottom-width: 2px;
+  border-bottom-style: solid;
+  border-bottom-color: var(--kleur-accent-donker);
+  transform: rotate(-45deg);
+  transition: transform var(--duur) var(--curve);
+}
+
+details[open] summary::before {
+  transform: rotate(45deg);
+}
+
+details p {
+  margin: 0;
+  padding: 0 var(--ruimte-l) var(--ruimte-m) calc(var(--ruimte-l) + 0.55rem + var(--ruimte-s));
+}
+/* === hover only where hovering exists (6.9) === */
+@media (hover: hover) {
+  .menu-knop:hover {
+    background-color: rgb(255 255 255 / 0.12);
+  }
+
+  nav[popover] a:hover {
+    color: var(--kleur-accent);
+  }
+
+  summary:hover {
+    color: var(--kleur-accent-donker);
+  }
+}
+
+/* === from 48rem: no button, the navigation is a plain row (8.9) === */
+@media (width >= 48rem) {
+  .menu-knop {
+    display: none;
+  }
+
+  nav[popover] {
+    position: static;
+    display: block;
+    width: auto;
+    padding: 0;
+    border-width: 0;
+    background-color: transparent;
+    color: inherit;
+    box-shadow: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  nav[popover] ul {
+    flex-direction: row;
+    gap: var(--ruimte-l);
+  }
+}
+
+/* === footer === */
+footer {
+  padding: var(--ruimte-l);
+  border-top-width: var(--lijn-border);
+  border-top-style: solid;
+  border-top-color: var(--kleur-lijn);
+  font-size: var(--tekst-s);
+  color: var(--kleur-gedempt);
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* === reduced motion (8.5) === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

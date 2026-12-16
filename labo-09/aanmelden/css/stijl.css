@@ -1,0 +1,246 @@
+/* stijl.css - labo 9, aanmelden (reset.css and fonts.css are linked before this file) */
+
+/* === tokens: colours, the font, sizes, one duration and one curve; accent-color for the checkbox (9.7) === */
+:root {
+    --kleur-pagina: hsl(230 20% 94%);
+    --kleur-paneel-boven: hsl(230 35% 24%);
+    --kleur-paneel-onder: hsl(230 35% 14%);
+    --kleur-inkt: hsl(230 30% 94%);
+    --kleur-gedempt: hsl(230 15% 72%);
+    --kleur-accent: hsl(225 90% 72%);
+    --kleur-accent-licht: hsl(225 90% 82%);
+    --kleur-veld: hsl(230 25% 30%);
+    --kleur-lijn: hsl(230 20% 48%);
+    --kleur-fout: hsl(15 95% 72%);
+
+    --letter-tekst: "Atkinson Hyperlegible", Verdana, sans-serif;
+
+    --tekst-s: 0.875rem;
+    --tekst-m: 1rem;
+    --tekst-l: 1.5rem;
+
+    --ruimte-xs: 0.25rem;
+    --ruimte-s: 0.5rem;
+    --ruimte-m: 1rem;
+    --ruimte-l: 2rem;
+
+    --hoek: 0.5rem;
+    --duur: 200ms;
+    --curve: ease-out;
+
+    --ring-dikte: 0.2rem;
+    --ring-afstand: 0.2rem;
+    --checkbox-maat: 1.25rem;
+    --paneel-breedte: 24rem;
+    --breekpunt: 50rem;
+    --spatie-tab: 0.08em;
+    --schaal-actief: 0.98;
+
+    --lijn-border: 1px;
+    --fout-border: 2px;
+
+    --schaduw-paneel: 0 1rem 3rem rgb(0 0 0 / 0.3);
+}
+
+/* === base: the phone. The panel fills the window (6.3), with a subtle gradient (8.7) === */
+body {
+    font-family: var(--letter-tekst);
+    font-size: var(--tekst-m);
+    color: var(--kleur-inkt);
+    background-color: var(--kleur-pagina);
+    accent-color: var(--kleur-accent);
+}
+
+.paneel {
+    min-height: 100svh;
+    padding: var(--ruimte-l);
+    background-image: linear-gradient(var(--kleur-paneel-boven), var(--kleur-paneel-onder));
+}
+
+.merk {
+    font-size: var(--tekst-l);
+    font-weight: bold;
+    margin-bottom: var(--ruimte-l);
+}
+
+.vergeten {
+    margin-top: var(--ruimte-l);
+    padding-top: var(--ruimte-m);
+    border-top-width: var(--lijn-border);
+    border-top-style: solid;
+    border-top-color: var(--kleur-lijn);
+    font-size: var(--tekst-s);
+    text-align: center;
+}
+
+.vergeten a {
+    color: var(--kleur-accent);
+    transition: color var(--duur) var(--curve);
+}
+
+/* === one focus ring for everything that can take focus (9.7) === */
+:focus-visible {
+    outline: var(--ring-dikte) solid var(--kleur-accent);
+    outline-offset: var(--ring-afstand);
+}
+
+.tabs a:focus-visible,
+.vergeten a:focus-visible {
+    color: var(--kleur-accent-licht);
+}
+
+button:focus-visible {
+    background-color: var(--kleur-accent-licht);
+}
+
+/* === the tabs === */
+.tabs {
+    display: flex;
+    gap: var(--ruimte-m);
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--ruimte-l);
+}
+
+.tabs a {
+    display: inline-block;
+    font-size: var(--tekst-s);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: var(--spatie-tab);
+    text-decoration: none;
+    color: var(--kleur-gedempt);
+    padding-bottom: var(--ruimte-xs);
+    border-bottom-width: var(--fout-border);
+    border-bottom-style: solid;
+    border-bottom-color: transparent;
+    transition: color var(--duur) var(--curve), border-bottom-color var(--duur) var(--curve);
+}
+
+.tabs a[aria-current="page"] {
+    color: var(--kleur-inkt);
+    border-bottom-color: var(--kleur-accent);
+}
+
+/* === the form: fields, labels, the checkbox === */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ruimte-m);
+}
+
+.veld {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ruimte-xs);
+}
+
+.veld label {
+    font-size: var(--tekst-s);
+    font-weight: bold;
+}
+
+.veld input {
+    padding: var(--ruimte-s) var(--ruimte-m);
+    border-width: var(--lijn-border);
+    border-style: solid;
+    border-color: var(--kleur-lijn);
+    border-radius: var(--hoek);
+    background-color: var(--kleur-veld);
+    color: var(--kleur-inkt);
+    transition: border-color var(--duur) var(--curve), background-color var(--duur) var(--curve);
+}
+
+.keuze {
+    display: flex;
+    align-items: center;
+    gap: var(--ruimte-s);
+}
+
+.keuze input[type="checkbox"] {
+    width: var(--checkbox-maat);
+    height: var(--checkbox-maat);
+    margin: 0;
+    flex: 0 0 auto;
+}
+
+.keuze label {
+    font-weight: normal;
+}
+
+/* === errors: hidden until the user has filled in the field wrongly (9.6) === */
+.fout {
+    display: none;
+    font-size: var(--tekst-s);
+    color: var(--kleur-fout);
+    margin: 0;
+}
+
+.veld:has(:user-invalid) label,
+.veld:has(:user-invalid) .fout {
+    color: var(--kleur-fout);
+}
+
+.veld:has(:user-invalid) input {
+    border-width: var(--fout-border);
+    border-color: var(--kleur-fout);
+}
+
+.veld:has(:user-invalid) .fout {
+    display: block;
+}
+
+/* === the button: the transition on the base state (8.2) === */
+button {
+    background-color: var(--kleur-accent);
+    color: var(--kleur-paneel-onder);
+    font-weight: bold;
+    padding: var(--ruimte-s) var(--ruimte-m);
+    border-width: 0;
+    border-radius: var(--hoek);
+    cursor: pointer;
+    transition: background-color var(--duur) var(--curve), transform var(--duur) var(--curve);
+}
+
+button:active {
+    transform: scale(var(--schaal-actief));
+}
+
+/* === hover only where hovering exists (6.9) === */
+@media (hover: hover) {
+    .tabs a:hover,
+    .vergeten a:hover {
+        color: var(--kleur-accent-licht);
+    }
+
+    button:hover {
+        background-color: var(--kleur-accent-licht);
+    }
+}
+
+/* === from 50rem: a card in the middle of the page (6.4) === */
+@media (min-width: 50rem) {
+    body {
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+    }
+
+    .paneel {
+        min-height: 0;
+        width: var(--paneel-breedte);
+        border-radius: var(--hoek);
+        box-shadow: var(--schaduw-paneel);
+    }
+}
+
+/* === reduced motion (8.5) === */
+@media (prefers-reduced-motion: reduce) {
+*,
+*::before,
+*::after {
+animation-duration: 0.01ms !important;
+animation-iteration-count: 1 !important;
+transition-duration: 0.01ms !important;
+}
+}
