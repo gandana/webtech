@@ -4,8 +4,9 @@
 
 let teller = 5;
 
-while (teller > 0) {
+while (teller <= 5 && teller > 0) {
   console.log(teller);
+  teller--;
 }
 
 console.log("Start");
